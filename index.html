@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goa Trip Prank</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            overflow: hidden;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        #noBtn {
+            background-color: #ff4d4d;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            position: absolute;
+            transition: all 0.3s ease-out;
+            z-index: 1000;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>शंतनुला गोवा ला घेऊन जायचा का?</h1>
+        <div class="buttons">
+            <button id="noBtn" onclick="noClicked()">नाही</button>
+            <button id="yesBtn">हो!</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        
+        // Initial random position so it doesn't start on top of the 'No' button
+        moveButton();
+
+        function moveButton() {
+            const padding = 100;
+            const maxX = window.innerWidth - yesBtn.clientWidth - padding;
+            const maxY = window.innerHeight - yesBtn.clientHeight - padding;
+            
+            const randomX = Math.floor(Math.random() * maxX) + (padding / 2);
+            const randomY = Math.floor(Math.random() * maxY) + (padding / 2);
+
+            yesBtn.style.left = randomX + 'px';
+            yesBtn.style.top = randomY + 'px';
+        }
+
+        // Moves continuously every 700ms
+        setInterval(moveButton, 700);
+
+        function noClicked() {
+            alert("योग्य निर्णय! शंतनु घरीच बरा आहे. 😂");
+        }
+
+        // If he somehow clicks the moving button
+        yesBtn.addEventListener('click', () => {
+            alert("असं कसं शक्य आहे?! तुम्ही शंतनुला गोवा नेलंच शेवटी!");
+        });
+    </script>
+</body>
+</html>
